@@ -1,0 +1,46 @@
+version: '3'
+
+services:
+  v3parking-service:
+    image: parkingserver:v1 
+    build: .
+    container_name: v3-parkingserver
+    env_file:
+      - ./.settings.env
+    environment: 
+      - DB_HOST
+    ports:
+      - 3000:3000
+    expose:
+      - "3000"
+    depends_on:
+      - v3-parkingdb
+    links:
+    - v3-parkingdb
+    networks:
+      - app-network
+  
+  v3-parkingdb:
+    image: parkingdb:v1 
+    build: db
+    container_name: "${DB_HOST}"
+    env_file:
+      - ./.settings.env
+    restart: always
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=$MONGO_ROOT_USERNAME
+      - MONGO_INITDB_ROOT_PASSWORD=$MONGO_ROOT_PASSWORD
+      - MONGO_INITDB_DATABASE=admin
+    volumes:
+      - db-data:/var/lib/mongoo
+    ports:
+      - 27017:27017
+    networks:
+      - app-network
+  
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  db-data:

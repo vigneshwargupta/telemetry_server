@@ -1,0 +1,120 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: kompose convert -f docker-compose.production.yml
+    kompose.version: 1.18.0 (06a2e56)
+  creationTimestamp: null
+  labels:
+    app: v3-parkingdb
+  name: v3-parkingdb
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: v3-parkingdb 
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: v3-parkingdb
+    spec:
+      containers:
+      - env:
+        - name: DATABASE_MAX_TRY_RECONNECT
+          valueFrom:
+            configMapKeyRef:
+              key: DATABASE_MAX_TRY_RECONNECT
+              name: v3-parkingdb-settings-env
+        - name: DATABASE_RECONNECT_SECONDS
+          valueFrom:
+            configMapKeyRef:
+              key: DATABASE_RECONNECT_SECONDS
+              name: v3-parkingdb-settings-env
+        - name: DB_NAME
+          valueFrom:
+            configMapKeyRef:
+              key: DB_NAME
+              name: v3-parkingdb-settings-env
+        - name: DB_PORT
+          valueFrom:
+            configMapKeyRef:
+              key: DB_PORT
+              name: v3-parkingdb-settings-env
+        - name: DB_PREFIX
+          valueFrom:
+            configMapKeyRef:
+              key: DB_PREFIX
+              name: v3-parkingdb-settings-env
+        - name: GOOGLE_API_KEY
+          valueFrom:
+            configMapKeyRef:
+              key: GOOGLE_API_KEY
+              name: v3-parkingdb-settings-env
+        - name: JWT_SECRET
+          valueFrom:
+            configMapKeyRef:
+              key: JWT_SECRET
+              name: v3-parkingdb-settings-env
+        - name: MONGO_INITDB_DATABASE
+          value: admin
+        - name: MONGO_INITDB_ROOT_PASSWORD
+        - name: MONGO_INITDB_ROOT_USERNAME
+        - name: MONGO_ROOT_PASSWORD
+          valueFrom:
+            configMapKeyRef:
+              key: MONGO_ROOT_PASSWORD
+              name: v3-parkingdb-settings-env
+        - name: MONGO_ROOT_USERNAME
+          valueFrom:
+            configMapKeyRef:
+              key: MONGO_ROOT_USERNAME
+              name: v3-parkingdb-settings-env
+        - name: PORT
+          valueFrom:
+            configMapKeyRef:
+              key: PORT
+              name: v3-parkingdb-settings-env
+        - name: PROD_PORT
+          valueFrom:
+            configMapKeyRef:
+              key: PROD_PORT
+              name: v3-parkingdb-settings-env
+        - name: REDIS_AUTH
+          valueFrom:
+            configMapKeyRef:
+              key: REDIS_AUTH
+              name: v3-parkingdb-settings-env
+        - name: REDIS_HOST
+          valueFrom:
+            configMapKeyRef:
+              key: REDIS_HOST
+              name: v3-parkingdb-settings-env
+        - name: REDIS_PORT
+          valueFrom:
+            configMapKeyRef:
+              key: REDIS_PORT
+              name: v3-parkingdb-settings-env
+        - name: SLOT_CACHE_TIMER
+          valueFrom:
+            configMapKeyRef:
+              key: SLOT_CACHE_TIMER
+              name: v3-parkingdb-settings-env
+        image: vg84/parkingdb:v1
+        name: v3-parkingdb
+        ports:
+        - containerPort: 27017
+        resources: {}
+        volumeMounts:
+        - mountPath: /var/lib/mongoo
+          name: db-data
+      imagePullSecrets:
+        - name: regcred
+      restartPolicy: Always
+      volumes:
+      - name: db-data
+        persistentVolumeClaim:
+          claimName: db-data
+status: {}

@@ -1,0 +1,18 @@
+FROM node:10-alpine
+LABEL maintainer V3-Parking
+ADD https://github.com/ufoscout/docker-compose-wait/releases/download/2.2.1/wait /wait
+RUN chmod +x /wait
+
+RUN mkdir -p /usr/src/server-prod
+
+WORKDIR /usr/src/server-prod
+ENV NODE_ENV prod
+
+COPY package*.json ./
+RUN npm config set registry http://registry.npmjs.org/ 
+RUN npm install --only=production
+
+
+COPY /build-output/ ./
+
+CMD [ "npm", "start-prod-server" ]

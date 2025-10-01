@@ -1,0 +1,106 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: kompose convert -f docker-compose.production.yml
+    kompose.version: 1.18.0 (06a2e56)
+  creationTimestamp: null
+  labels:
+    app: v3parking-service
+  name: v3parking-service
+spec:
+  replicas: 1
+  strategy: {}
+  selector:
+    matchLabels:
+      app: v3parking-service 
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: v3parking-service
+    spec:
+      containers:
+      - env:
+        - name: DATABASE_MAX_TRY_RECONNECT
+          valueFrom:
+            configMapKeyRef:
+              key: DATABASE_MAX_TRY_RECONNECT
+              name: v3parking-service-settings-env
+        - name: DATABASE_RECONNECT_SECONDS
+          valueFrom:
+            configMapKeyRef:
+              key: DATABASE_RECONNECT_SECONDS
+              name: v3parking-service-settings-env
+        - name: DB_NAME
+          valueFrom:
+            configMapKeyRef:
+              key: DB_NAME
+              name: v3parking-service-settings-env
+        - name: DB_PORT
+          valueFrom:
+            configMapKeyRef:
+              key: DB_PORT
+              name: v3parking-service-settings-env
+        - name: DB_PREFIX
+          valueFrom:
+            configMapKeyRef:
+              key: DB_PREFIX
+              name: v3parking-service-settings-env
+        - name: GOOGLE_API_KEY
+          valueFrom:
+            configMapKeyRef:
+              key: GOOGLE_API_KEY
+              name: v3parking-service-settings-env
+        - name: JWT_SECRET
+          valueFrom:
+            configMapKeyRef:
+              key: JWT_SECRET
+              name: v3parking-service-settings-env
+        - name: MONGO_ROOT_PASSWORD
+          valueFrom:
+            configMapKeyRef:
+              key: MONGO_ROOT_PASSWORD
+              name: v3parking-service-settings-env
+        - name: MONGO_ROOT_USERNAME
+          valueFrom:
+            configMapKeyRef:
+              key: MONGO_ROOT_USERNAME
+              name: v3parking-service-settings-env
+        - name: PORT
+          valueFrom:
+            configMapKeyRef:
+              key: PORT
+              name: v3parking-service-settings-env
+        - name: PROD_PORT
+          valueFrom:
+            configMapKeyRef:
+              key: PROD_PORT
+              name: v3parking-service-settings-env
+        - name: REDIS_AUTH
+          valueFrom:
+            configMapKeyRef:
+              key: REDIS_AUTH
+              name: v3parking-service-settings-env
+        - name: REDIS_HOST
+          valueFrom:
+            configMapKeyRef:
+              key: REDIS_HOST
+              name: v3parking-service-settings-env
+        - name: REDIS_PORT
+          valueFrom:
+            configMapKeyRef:
+              key: REDIS_PORT
+              name: v3parking-service-settings-env
+        - name: SLOT_CACHE_TIMER
+          valueFrom:
+            configMapKeyRef:
+              key: SLOT_CACHE_TIMER
+              name: v3parking-service-settings-env
+        image: vg84/parkngserver:v1
+        name: v3-parkingserver
+        ports:
+        - containerPort: 3000
+        resources: {}
+      restartPolicy: Always
+status: {}

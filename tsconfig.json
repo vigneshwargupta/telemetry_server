@@ -1,0 +1,19 @@
+// tsconfig.json
+{
+    "compilerOptions": {
+        "experimentalDecorators": true,
+        "module": "commonjs",
+        "moduleResolution": "node",
+        "pretty": true,
+        "sourceMap": true,
+        "target": "es6",
+        "outDir": "./build-output",
+        "baseUrl": "./src",
+        "rootDir": "./src",
+        "allowJs": true,
+        "emitDecoratorMetadata": true
+    },
+    "include": [
+        "src/**/*"
+    ]
+}
